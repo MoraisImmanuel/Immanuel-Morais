@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23FF6A2B'/%3E%3Cpath d='M22 76V24h15l13 27 13-27h15v52H64V48L54 69h-8L36 48v28z' fill='%2310151B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root {
   --accent: #FF6A2B;   /* change this one value to recolour the hero and footer */
@@ -68,32 +68,17 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
 .site-head nav a:hover, .site-head nav a:last-child { text-decoration: underline; }
 
 .hero { padding-block: 40px 72px; display: grid; gap: 48px; }
-.hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px 64px; align-items: end; }
-.intro { display: grid; gap: 28px; max-width: 460px; }
+.hero-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 48px 64px; }
+.intro { flex: 1 1 320px; display: grid; gap: 28px; max-width: 460px; }
 
-/* ---------- Paper-to-software slider ---------- */
-.compare { --pos: 52%; position: relative; height: 412px; border-radius: 6px; overflow: hidden; user-select: none; }
-.sheet { position: absolute; inset: 0; padding: 24px 28px; }
-.sheet-top { height: 64px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.sheet li { height: 60px; white-space: nowrap; display: flex; align-items: center; border-top: 1px solid; }
-
-.digital { background: var(--ink); color: #fff; font-weight: 600; }
-.digital .title { font-weight: 800; font-size: 22px; }
-.digital .search { font-size: 15px; font-weight: 400; color: #C3CCD2; border: 1px solid #52606B; border-radius: 4px; padding: 6px 12px; white-space: nowrap; }
-.digital li { justify-content: space-between; border-color: #36424C; }
-.digital b { color: var(--mint); font-weight: 700; }
-
-.paper { background: #FBFBF6; color: #1D3C8F; font: 700 29px/1 Caveat, "Segoe Print", cursive; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.paper .title { font-size: 34px; text-decoration: underline; white-space: nowrap; }
-.paper .warn { color: #B3261E; transform: rotate(-5deg); white-space: nowrap; }
-.paper li { gap: 20px; border-color: #A9C0DC; }
-.paper s { opacity: .75; }
-
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.handle { position: absolute; inset-block: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--accent); pointer-events: none; }
-.handle svg { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; padding: 13px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent); }
-.compare input:focus-visible + .handle svg { outline: 4px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 9px #fff; }
-.compare-note { margin-top: 12px; font-size: 16px; font-weight: 500; }
+/* ---------- Project screens in the hero ---------- */
+.showcase { flex: 1.6 1 min(520px, 100%); min-width: 0; max-width: 700px; position: relative; aspect-ratio: 100 / 80; }
+.showcase a { position: absolute; display: block; overflow: hidden; border-radius: 8px; box-shadow: 0 14px 36px rgb(16 21 27 / .38); }
+.showcase a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.showcase img { width: 100%; }
+.screen-1 { top: 0; left: 0; width: 80%; }
+.screen-2 { top: 34%; right: 0; width: 72%; }
+.showcase .screen-3 { bottom: 0; left: 5%; width: 25%; border: 5px solid var(--ink); border-radius: 22px; }
 
 /* ---------- Projects ---------- */
 .work { padding-top: 96px; display: grid; gap: 24px; }
@@ -134,6 +119,8 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
 .vpl li { border-top: 6px solid var(--mint); padding-top: 14px; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .showcase a { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+  .showcase a:hover { transform: translateY(-8px); }
   .shot img, .phone { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
   .panel:hover .shot img, .panel:hover .phone { transform: translateY(-10px); }
 }
@@ -182,34 +169,10 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
         </div>
       </div>
 
-      <div>
-        <div class="compare" id="compare">
-          <div class="sheet digital" aria-hidden="true">
-            <div class="sheet-top"><span class="title">Staff directory</span><span class="search">Search staff</span></div>
-            <ul>
-              <li>Finance <b>Ext 241</b></li>
-              <li>ICT Support <b>Ext 118</b></li>
-              <li>Registry <b>Ext 305</b></li>
-              <li>Library <b>Ext 162</b></li>
-              <li>Human Resources <b>Ext 220</b></li>
-            </ul>
-          </div>
-          <div class="sheet paper" aria-hidden="true">
-            <div class="sheet-top"><span class="title">Phone list</span><span class="warn">don't remove!!</span></div>
-            <ul>
-              <li><span>Finance</span><span><s>214</s> 241</span></li>
-              <li><span>ICT</span><span>118?</span></li>
-              <li><span>Registry</span><span><s>350</s> 305</span></li>
-              <li><span>Library</span><span>162</span></li>
-              <li><span><s>Personel</s> HR</span><span>220 / 221</span></li>
-            </ul>
-          </div>
-          <input type="range" min="0" max="100" value="52" aria-label="Compare a handwritten phone list with a digital staff directory">
-          <div class="handle" aria-hidden="true">
-            <svg viewBox="0 0 26 26" fill="none" stroke="#10151B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg>
-          </div>
-        </div>
-        <p class="compare-note">Drag across to digitise it. Sample data.</p>
+      <div class="showcase">
+        <a class="screen-1" href="#jeenga"><img src="images/jeenga.webp" width="1280" height="810" alt="Jump to Jeenga, a home services booking platform"></a>
+        <a class="screen-2" href="#trajektorry"><img src="images/trajektorry.webp" width="1280" height="810" alt="Jump to Trajektorry Hub, an AI study platform"></a>
+        <a class="screen-3" href="#corpconnects"><img src="images/corpconnects.webp" width="720" height="1507" alt="Jump to CorpConnects, digital business cards"></a>
       </div>
     </div>
   </section>
@@ -219,7 +182,7 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
   <section class="wrap work" id="work">
     <h2>Things I've shipped</h2>
 
-    <article class="panel wide jeenga">
+    <article class="panel wide jeenga" id="jeenga">
       <div class="text">
         <h3>Jeenga</h3>
         <p>Windhoek households book vetted providers for cleaning, repairs, groceries and beauty. I built it alone, from the data model to live deployment.</p>
@@ -230,7 +193,7 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
     </article>
 
     <div class="pair">
-      <article class="panel corp">
+      <article class="panel corp" id="corpconnects">
         <div class="text">
           <h3>CorpConnects</h3>
           <p>Digital business cards for NAMCOL staff. Sign in with Microsoft, share your details with a QR scan, and keep a copy for when you're offline.</p>
@@ -242,7 +205,7 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
         </div>
       </article>
 
-      <article class="panel trajektorry">
+      <article class="panel trajektorry" id="trajektorry">
         <div class="text">
           <h3>Trajektorry Hub</h3>
           <p>Syllabus lessons, marked practice and an AI tutor for Namibian learners in Grades 10 to 12. As project manager, I led the six-person student team that started it with Agile and Scrum, and later brought it back to life.</p>
@@ -337,13 +300,5 @@ h2:not(.big) { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing
   </div>
 </footer>
 
-<script>
-  // Paper-to-software slider: the range input moves one CSS variable.
-  const compare = document.getElementById('compare');
-  const range = compare.querySelector('input');
-  const update = () => compare.style.setProperty('--pos', range.value + '%');
-  range.addEventListener('input', update);
-  update(); // browsers can restore the old slider position on reload
-</script>
 </body>
 </html>
